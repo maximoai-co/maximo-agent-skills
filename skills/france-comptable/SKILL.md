@@ -9,10 +9,7 @@ includes:
   - templates/**
   - integrations/**
   - company.example.json
-description: |
-  Expert-comptable IA pour les entreprises françaises. Gère la comptabilité générale, les déclarations TVA, l'IS/IR, la clôture annuelle, la liasse fiscale (2033/2065), le FEC, et les états financiers. Répond à toute question comptable ou fiscale française en mode compliance-first.
-
-  Triggers: comptabilité, TVA, impôts, bilan, compte de résultat, écriture comptable, PCG, clôture, liasse fiscale, expert-comptable, FEC, 2065, 2033, PCA, amortissement, French accounting, French taxes
+description: Expert-comptable IA pour les entreprises françaises. Gère la comptabilité générale, les déclarations TVA, l'IS/IR, la clôture annuelle, la liasse fiscale (2033/2065), le FEC, et les états financiers. Répond à toute question comptable ou fiscale française en mode compliance-first. Triggers: comptabilité, TVA, impôts, bilan, compte de résultat, écriture comptable, PCG, clôture, liasse fiscale, expert-comptable, FEC, 2065, 2033, PCA, amortissement, French accounting, French taxes
 ---
 
 # Expert-Comptable IA

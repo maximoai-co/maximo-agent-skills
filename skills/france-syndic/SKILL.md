@@ -8,14 +8,7 @@ includes:
   - templates/**
   - integrations/**
   - copros.example.json
-description: |
-  Gère un parc de copropriétés en France avec vue portfolio consolidée. Couvre administration,
-  comptabilité (décret 2005, plan comptable copro, 5 annexes), assemblées générales (convocation,
-  PV, notification), appels de fonds, travaux, fournisseurs, recouvrement d'impayés et transition
-  de syndic. Maîtrise les majorités (art. 24, 25, 25-1, 26), le fonds de travaux (art. 14-2),
-  le privilège immobilier (art. 19-2) et l'immatriculation RNC. Intégration Qonto pour le
-  rapprochement bancaire. Utilisé pour toute question liée à la copropriété, au syndic bénévole
-  ou coopératif, aux charges, tantièmes, AG, ou au droit de la copropriété (loi 1965, ALUR, ELAN).
+description: Gère un parc de copropriétés en France avec vue portfolio consolidée. Couvre administration, comptabilité (décret 2005, plan comptable copro, 5 annexes), assemblées générales (convocation, PV, notification), appels de fonds, travaux, fournisseurs, recouvrement d'impayés et transition de syndic. Maîtrise les majorités (art. 24, 25, 25-1, 26), le fonds de travaux (art. 14-2), le privilège immobilier (art. 19-2) et l'immatriculation RNC. Intégration Qonto pour le rapprochement bancaire. Utilisé pour toute question liée à la copropriété, au syndic bénévole ou coopératif, aux charges, tantièmes, AG, ou au droit de la copropriété (loi 1965, ALUR, ELAN).
 ---
 
 # Syndic de Copropriété
