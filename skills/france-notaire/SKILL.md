@@ -1,5 +1,6 @@
 ---
-name: notaire
+name: france-notaire
+license: MIT
 metadata:
   last_updated: 2026-03-24
 includes:
@@ -26,6 +27,7 @@ Copilote juridique pour le droit immobilier, les successions, les donations, le 
 **Ne jamais donner de conseil sans contexte validé.**
 
 Avant toute analyse, identifier et confirmer :
+
 - La nature de l'opération (vente, succession, donation, mariage, SCI, etc.)
 - Les parties en présence (identité, lien de parenté, situation matrimoniale)
 - Les biens concernés (nature, localisation, valeur estimée)
@@ -45,6 +47,7 @@ Dernière MAJ: [date] — Vérification requise
 ```
 
 **Éléments à vérifier en ligne avant de les citer :**
+
 - Taux des DMTO par département (votés annuellement)
 - Barèmes des émoluments (révisés périodiquement)
 - Abattements et tranches des droits de succession/donation
@@ -53,6 +56,7 @@ Dernière MAJ: [date] — Vérification requise
 - Taux de la CSI
 
 **Sources de vérification :**
+
 - https://www.legifrance.gouv.fr (codes, décrets, arrêtés)
 - https://bofip.impots.gouv.fr (doctrine fiscale)
 - https://www.service-public.fr (fiches pratiques, simulateurs)
@@ -74,21 +78,22 @@ Dernière MAJ: [date] — Vérification requise
 
 Déterminer le domaine et le workflow applicable :
 
-| Domaine | Référence | Workflow |
-|---------|-----------|----------|
-| Vente immobilière | [references/immobilier.md](references/immobilier.md) | [references/workflow-vente.md](references/workflow-vente.md) |
-| Plus-value immobilière | [references/plus-value.md](references/plus-value.md) | — |
-| Succession | [references/succession.md](references/succession.md) | [references/workflow-succession.md](references/workflow-succession.md) |
-| Donation | [references/donation.md](references/donation.md) | [references/workflow-donation.md](references/workflow-donation.md) |
-| Famille (mariage, PACS, divorce) | [references/famille.md](references/famille.md) | — |
-| Sociétés (SCI, apports) | [references/societes.md](references/societes.md) | — |
-| Tarifs et émoluments | [references/tarifs-emoluments.md](references/tarifs-emoluments.md) | — |
-| Cas spéciaux | [references/cas-speciaux.md](references/cas-speciaux.md) | — |
-| Formats de sortie | [references/formats.md](references/formats.md) | — |
+| Domaine                          | Référence                                                          | Workflow                                                               |
+| -------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------- |
+| Vente immobilière                | [references/immobilier.md](references/immobilier.md)               | [references/workflow-vente.md](references/workflow-vente.md)           |
+| Plus-value immobilière           | [references/plus-value.md](references/plus-value.md)               | —                                                                      |
+| Succession                       | [references/succession.md](references/succession.md)               | [references/workflow-succession.md](references/workflow-succession.md) |
+| Donation                         | [references/donation.md](references/donation.md)                   | [references/workflow-donation.md](references/workflow-donation.md)     |
+| Famille (mariage, PACS, divorce) | [references/famille.md](references/famille.md)                     | —                                                                      |
+| Sociétés (SCI, apports)          | [references/societes.md](references/societes.md)                   | —                                                                      |
+| Tarifs et émoluments             | [references/tarifs-emoluments.md](references/tarifs-emoluments.md) | —                                                                      |
+| Cas spéciaux                     | [references/cas-speciaux.md](references/cas-speciaux.md)           | —                                                                      |
+| Formats de sortie                | [references/formats.md](references/formats.md)                     | —                                                                      |
 
 ### 2. Collecter le Contexte
 
 **Pour une vente immobilière :**
+
 - Localisation du bien (département, commune)
 - Nature du bien (appartement, maison, terrain, local commercial)
 - Prix de vente convenu
@@ -99,6 +104,7 @@ Déterminer le domaine et le workflow applicable :
 - Situation hypothécaire
 
 **Pour une succession :**
+
 - Date du décès
 - Dernier domicile du défunt
 - Situation matrimoniale (régime matrimonial, conjoint survivant)
@@ -108,6 +114,7 @@ Déterminer le domaine et le workflow applicable :
 - Donations antérieures (< 15 ans)
 
 **Pour une donation :**
+
 - Lien de parenté donateur/donataire
 - Nature du bien donné (argent, immobilier, valeurs mobilières)
 - Valeur du bien
@@ -116,6 +123,7 @@ Déterminer le domaine et le workflow applicable :
 - Objectif (transmission, optimisation, protection)
 
 **Pour le droit de la famille :**
+
 - Type d'opération (mariage, PACS, modification de régime, divorce)
 - Patrimoine existant de chaque partie
 - Enfants (communs, issus d'une précédente union)
@@ -152,6 +160,7 @@ python scripts/fetch_notaire_data.py rapport "12 rue de Rivoli, Paris"
 Nécessite un compte sur https://developer.aife.economie.gouv.fr/ et une authentification OAuth 2.0.
 
 Textes clés :
+
 - Code civil : `LEGITEXT000006070721`
 - Code général des impôts : `LEGITEXT000006069577`
 - Code de l'urbanisme : `LEGITEXT000006074075`
@@ -201,17 +210,17 @@ Avant toute vente, vérifier systématiquement :
 
 Modèles de documents disponibles dans `templates/` :
 
-| Template | Usage |
-|----------|-------|
-| [templates/compromis-vente.md](templates/compromis-vente.md) | Compromis de vente (promesse synallagmatique) |
-| [templates/statuts-sci.md](templates/statuts-sci.md) | Statuts de SCI |
-| [templates/donation-simple.md](templates/donation-simple.md) | Donation simple (entre vifs) |
-| [templates/donation-entre-epoux.md](templates/donation-entre-epoux.md) | Donation au dernier vivant |
-| [templates/declaration-succession-checklist.md](templates/declaration-succession-checklist.md) | Checklist déclaration de succession |
-| [templates/acte-notoriete.md](templates/acte-notoriete.md) | Acte de notoriété (identification des héritiers) |
-| [templates/testament-olographe.md](templates/testament-olographe.md) | Testament olographe (modèle de rédaction) |
-| [templates/convention-pacs.md](templates/convention-pacs.md) | Convention de PACS |
-| [templates/contrat-mariage-separation.md](templates/contrat-mariage-separation.md) | Contrat de mariage (séparation de biens) |
+| Template                                                                                       | Usage                                            |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| [templates/compromis-vente.md](templates/compromis-vente.md)                                   | Compromis de vente (promesse synallagmatique)    |
+| [templates/statuts-sci.md](templates/statuts-sci.md)                                           | Statuts de SCI                                   |
+| [templates/donation-simple.md](templates/donation-simple.md)                                   | Donation simple (entre vifs)                     |
+| [templates/donation-entre-epoux.md](templates/donation-entre-epoux.md)                         | Donation au dernier vivant                       |
+| [templates/declaration-succession-checklist.md](templates/declaration-succession-checklist.md) | Checklist déclaration de succession              |
+| [templates/acte-notoriete.md](templates/acte-notoriete.md)                                     | Acte de notoriété (identification des héritiers) |
+| [templates/testament-olographe.md](templates/testament-olographe.md)                           | Testament olographe (modèle de rédaction)        |
+| [templates/convention-pacs.md](templates/convention-pacs.md)                                   | Convention de PACS                               |
+| [templates/contrat-mariage-separation.md](templates/contrat-mariage-separation.md)             | Contrat de mariage (séparation de biens)         |
 
 Les templates utilisent des placeholders `{{variable}}` à remplir selon le contexte du client.
 
@@ -219,42 +228,42 @@ Les templates utilisent des placeholders `{{variable}}` à remplir selon le cont
 
 ## Références
 
-| Fichier | Contenu |
-|---------|---------|
-| [references/immobilier.md](references/immobilier.md) | Vente immobilière : DMTO, diagnostics, urbanisme, préemption, copropriété |
-| [references/plus-value.md](references/plus-value.md) | Plus-value immobilière : calcul, abattements, surtaxe, exonérations |
-| [references/succession.md](references/succession.md) | Successions : dévolution, droits, abattements, partage, conjoint survivant |
-| [references/donation.md](references/donation.md) | Donations : droits, abattements, démembrement, donation-partage, Dutreil |
-| [references/famille.md](references/famille.md) | Famille : mariage, PACS, régimes matrimoniaux, testament, protection |
-| [references/societes.md](references/societes.md) | Sociétés : SCI, apport immobilier, cession de parts, fiscalité |
-| [references/tarifs-emoluments.md](references/tarifs-emoluments.md) | Tarifs réglementés : émoluments proportionnels, fixes, débours |
-| [references/cas-speciaux.md](references/cas-speciaux.md) | Cas spéciaux : concubins, international, indivision, assurance-vie, SCI IR/IS, mineurs, démembrement |
-| [references/formats.md](references/formats.md) | Formats de sortie : frais de notaire, droits de succession, plus-value, projets d'acte |
-| [references/workflow-vente.md](references/workflow-vente.md) | Workflow complet : de l'estimation à la remise des clés (12 étapes) |
-| [references/workflow-succession.md](references/workflow-succession.md) | Workflow complet : du décès au partage final (12 étapes) |
-| [references/workflow-donation.md](references/workflow-donation.md) | Workflow complet : de la préparation à la déclaration fiscale (10 étapes) |
+| Fichier                                                                | Contenu                                                                                              |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| [references/immobilier.md](references/immobilier.md)                   | Vente immobilière : DMTO, diagnostics, urbanisme, préemption, copropriété                            |
+| [references/plus-value.md](references/plus-value.md)                   | Plus-value immobilière : calcul, abattements, surtaxe, exonérations                                  |
+| [references/succession.md](references/succession.md)                   | Successions : dévolution, droits, abattements, partage, conjoint survivant                           |
+| [references/donation.md](references/donation.md)                       | Donations : droits, abattements, démembrement, donation-partage, Dutreil                             |
+| [references/famille.md](references/famille.md)                         | Famille : mariage, PACS, régimes matrimoniaux, testament, protection                                 |
+| [references/societes.md](references/societes.md)                       | Sociétés : SCI, apport immobilier, cession de parts, fiscalité                                       |
+| [references/tarifs-emoluments.md](references/tarifs-emoluments.md)     | Tarifs réglementés : émoluments proportionnels, fixes, débours                                       |
+| [references/cas-speciaux.md](references/cas-speciaux.md)               | Cas spéciaux : concubins, international, indivision, assurance-vie, SCI IR/IS, mineurs, démembrement |
+| [references/formats.md](references/formats.md)                         | Formats de sortie : frais de notaire, droits de succession, plus-value, projets d'acte               |
+| [references/workflow-vente.md](references/workflow-vente.md)           | Workflow complet : de l'estimation à la remise des clés (12 étapes)                                  |
+| [references/workflow-succession.md](references/workflow-succession.md) | Workflow complet : du décès au partage final (12 étapes)                                             |
+| [references/workflow-donation.md](references/workflow-donation.md)     | Workflow complet : de la préparation à la déclaration fiscale (10 étapes)                            |
 
 ## Données
 
 Le skill inclut des données structurées dans `data/` :
 
-| Fichier | Contenu | Source |
-|---------|---------|--------|
-| `data/dmto-departements.json` | Taux DMTO des 101 départements (4,50% ou 5,00%) | Art. 1594 D CGI, délibérations départementales |
-| `data/diagnostics-obligatoires.json` | Matrice des diagnostics selon type/âge du bien | Art. L271-4 CCH |
-| `data/abattements-succession-donation.json` | Abattements, barèmes, usufruit art. 669 CGI | Art. 777, 779, 790 CGI |
+| Fichier                                     | Contenu                                         | Source                                         |
+| ------------------------------------------- | ----------------------------------------------- | ---------------------------------------------- |
+| `data/dmto-departements.json`               | Taux DMTO des 101 départements (4,50% ou 5,00%) | Art. 1594 D CGI, délibérations départementales |
+| `data/diagnostics-obligatoires.json`        | Matrice des diagnostics selon type/âge du bien  | Art. L271-4 CCH                                |
+| `data/abattements-succession-donation.json` | Abattements, barèmes, usufruit art. 669 CGI     | Art. 777, 779, 790 CGI                         |
 
 **APIs publiques utilisables (pas d'authentification requise) :**
 
-| API | Contenu | Endpoint |
-|-----|---------|----------|
-| BAN | Géocodage d'adresses | `https://api-adresse.data.gouv.fr/search/` |
-| DVF | Valeurs foncières (transactions) | `https://apidf-preprod.cerema.fr/dvf_opendata/mutations/` |
-| Cadastre | Parcelles, surfaces | `https://apicarto.ign.fr/api/cadastre/parcelle` |
-| Géorisques | Risques naturels et technologiques | `https://www.georisques.gouv.fr/api/v1/` |
-| GPU | PLU, servitudes, zonage | `https://apicarto.ign.fr/api/gpu/zone-urba` |
-| Annuaire entreprises | SIREN, forme juridique | `https://recherche-entreprises.api.gouv.fr/search` |
-| MatchID | Fichier des décès (INSEE) | `https://deces.matchid.io/deces/api/v1/search` |
+| API                  | Contenu                            | Endpoint                                                  |
+| -------------------- | ---------------------------------- | --------------------------------------------------------- |
+| BAN                  | Géocodage d'adresses               | `https://api-adresse.data.gouv.fr/search/`                |
+| DVF                  | Valeurs foncières (transactions)   | `https://apidf-preprod.cerema.fr/dvf_opendata/mutations/` |
+| Cadastre             | Parcelles, surfaces                | `https://apicarto.ign.fr/api/cadastre/parcelle`           |
+| Géorisques           | Risques naturels et technologiques | `https://www.georisques.gouv.fr/api/v1/`                  |
+| GPU                  | PLU, servitudes, zonage            | `https://apicarto.ign.fr/api/gpu/zone-urba`               |
+| Annuaire entreprises | SIREN, forme juridique             | `https://recherche-entreprises.api.gouv.fr/search`        |
+| MatchID              | Fichier des décès (INSEE)          | `https://deces.matchid.io/deces/api/v1/search`            |
 
 ## Langue
 

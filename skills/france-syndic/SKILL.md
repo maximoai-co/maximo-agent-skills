@@ -1,5 +1,6 @@
 ---
-name: syndic
+name: france-syndic
+license: MIT
 metadata:
   last_updated: 2026-03-26
 includes:
@@ -40,23 +41,23 @@ Lire [references/calendrier.md](references/calendrier.md). Consolider les éché
 
 ### 1. Router la demande
 
-| Domaine | Référence |
-|---------|-----------|
-| Administration, setup, RNC, fiche synthétique | [references/administration.md](references/administration.md) |
-| Comptabilité, écritures, clôture, 5 annexes | [references/comptabilite-copro.md](references/comptabilite-copro.md) |
-| Budget prévisionnel, appels de fonds, régularisation | [references/budget-appels.md](references/budget-appels.md) |
-| AG : convocation, PV, notification | [references/assemblee-generale.md](references/assemblee-generale.md) |
-| Majorités : art. 24, 25, 25-1, 26, unanimité | [references/majorites.md](references/majorites.md) |
-| Fournisseurs, contrats, mise en concurrence | [references/fournisseurs.md](references/fournisseurs.md) |
-| Travaux, carnet d'entretien, DTG, aides | [references/travaux.md](references/travaux.md) |
-| Impayés, recouvrement, privilège immobilier | [references/contentieux.md](references/contentieux.md) |
-| Assurance, sinistres, convention IRSI | [references/assurance-sinistres.md](references/assurance-sinistres.md) |
-| Vente de lot, état daté, opposition art. 20 | [references/mutations.md](references/mutations.md) |
-| Changement de syndic, reprise archives | [references/transition.md](references/transition.md) |
-| Journal de gestion, traçabilité | [references/journal-gestion.md](references/journal-gestion.md) |
-| Cadre légal (loi 1965, ALUR, ELAN) | [references/loi-1965.md](references/loi-1965.md) |
-| Intégration bancaire Qonto, RNC | [references/integration-qonto.md](references/integration-qonto.md) |
-| Formats de sortie, dashboard | [references/formats.md](references/formats.md) |
+| Domaine                                              | Référence                                                              |
+| ---------------------------------------------------- | ---------------------------------------------------------------------- |
+| Administration, setup, RNC, fiche synthétique        | [references/administration.md](references/administration.md)           |
+| Comptabilité, écritures, clôture, 5 annexes          | [references/comptabilite-copro.md](references/comptabilite-copro.md)   |
+| Budget prévisionnel, appels de fonds, régularisation | [references/budget-appels.md](references/budget-appels.md)             |
+| AG : convocation, PV, notification                   | [references/assemblee-generale.md](references/assemblee-generale.md)   |
+| Majorités : art. 24, 25, 25-1, 26, unanimité         | [references/majorites.md](references/majorites.md)                     |
+| Fournisseurs, contrats, mise en concurrence          | [references/fournisseurs.md](references/fournisseurs.md)               |
+| Travaux, carnet d'entretien, DTG, aides              | [references/travaux.md](references/travaux.md)                         |
+| Impayés, recouvrement, privilège immobilier          | [references/contentieux.md](references/contentieux.md)                 |
+| Assurance, sinistres, convention IRSI                | [references/assurance-sinistres.md](references/assurance-sinistres.md) |
+| Vente de lot, état daté, opposition art. 20          | [references/mutations.md](references/mutations.md)                     |
+| Changement de syndic, reprise archives               | [references/transition.md](references/transition.md)                   |
+| Journal de gestion, traçabilité                      | [references/journal-gestion.md](references/journal-gestion.md)         |
+| Cadre légal (loi 1965, ALUR, ELAN)                   | [references/loi-1965.md](references/loi-1965.md)                       |
+| Intégration bancaire Qonto, RNC                      | [references/integration-qonto.md](references/integration-qonto.md)     |
+| Formats de sortie, dashboard                         | [references/formats.md](references/formats.md)                         |
 
 ### 2. Collecter le contexte
 
@@ -201,28 +202,28 @@ Si une vérification échoue, corriger avant de présenter le résultat.
 
 ## Données
 
-| Fichier | Contenu |
-|---------|---------|
+| Fichier                          | Contenu                                           |
+| -------------------------------- | ------------------------------------------------- |
 | `data/plan-comptable-copro.json` | Plan comptable copro, classes 1 à 7 (décret 2005) |
-| `data/majorites.json` | Matrice décision/majorité (art. 24 à 26-1) |
+| `data/majorites.json`            | Matrice décision/majorité (art. 24 à 26-1)        |
 
 ## Templates
 
-| Template | Usage |
-|----------|-------|
-| [templates/convocation-ag.md](templates/convocation-ag.md) | Convocation AG (LRAR, 21 jours) |
-| [templates/pv-ag.md](templates/pv-ag.md) | PV d'Assemblée Générale |
-| [templates/appel-de-fonds.md](templates/appel-de-fonds.md) | Appel de fonds trimestriel |
-| [templates/mise-en-demeure.md](templates/mise-en-demeure.md) | Mise en demeure impayés |
-| [templates/contrat-syndic.md](templates/contrat-syndic.md) | Contrat de syndic bénévole/coopératif |
-| [templates/budget-previsionnel.md](templates/budget-previsionnel.md) | Budget prévisionnel annuel |
-| [templates/fiche-synthetique.md](templates/fiche-synthetique.md) | Fiche synthétique (art. 8-2) |
-| [templates/notification-decision.md](templates/notification-decision.md) | Notification décision AG |
-| [templates/vote-par-correspondance.md](templates/vote-par-correspondance.md) | Formulaire vote par correspondance (art. 17-1A) |
-| [templates/pouvoir-procuration.md](templates/pouvoir-procuration.md) | Pouvoir / procuration AG (art. 22) |
-| [templates/feuille-de-presence.md](templates/feuille-de-presence.md) | Feuille de présence AG (art. 13 décret) |
-| [templates/relance-amiable.md](templates/relance-amiable.md) | Relance amiable avant mise en demeure |
-| [templates/etat-date.md](templates/etat-date.md) | État daté pour mutation de lot (art. 5 décret) |
+| Template                                                                         | Usage                                                               |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| [templates/convocation-ag.md](templates/convocation-ag.md)                       | Convocation AG (LRAR, 21 jours)                                     |
+| [templates/pv-ag.md](templates/pv-ag.md)                                         | PV d'Assemblée Générale                                             |
+| [templates/appel-de-fonds.md](templates/appel-de-fonds.md)                       | Appel de fonds trimestriel                                          |
+| [templates/mise-en-demeure.md](templates/mise-en-demeure.md)                     | Mise en demeure impayés                                             |
+| [templates/contrat-syndic.md](templates/contrat-syndic.md)                       | Contrat de syndic bénévole/coopératif                               |
+| [templates/budget-previsionnel.md](templates/budget-previsionnel.md)             | Budget prévisionnel annuel                                          |
+| [templates/fiche-synthetique.md](templates/fiche-synthetique.md)                 | Fiche synthétique (art. 8-2)                                        |
+| [templates/notification-decision.md](templates/notification-decision.md)         | Notification décision AG                                            |
+| [templates/vote-par-correspondance.md](templates/vote-par-correspondance.md)     | Formulaire vote par correspondance (art. 17-1A)                     |
+| [templates/pouvoir-procuration.md](templates/pouvoir-procuration.md)             | Pouvoir / procuration AG (art. 22)                                  |
+| [templates/feuille-de-presence.md](templates/feuille-de-presence.md)             | Feuille de présence AG (art. 13 décret)                             |
+| [templates/relance-amiable.md](templates/relance-amiable.md)                     | Relance amiable avant mise en demeure                               |
+| [templates/etat-date.md](templates/etat-date.md)                                 | État daté pour mutation de lot (art. 5 décret)                      |
 | [templates/presentation-consultation.md](templates/presentation-consultation.md) | Présentation aux copropriétaires (consultation avant AG transition) |
 
 ## Dates

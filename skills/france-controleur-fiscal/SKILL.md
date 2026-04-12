@@ -1,5 +1,6 @@
 ---
-name: controleur-fiscal
+name: france-controleur-fiscal
+license: MIT
 metadata:
   last_updated: 2026-03-23
 includes:
@@ -21,6 +22,7 @@ Ce skill simule un contrôle fiscal tel que mené par un vérificateur de la Dir
 ## Posture du vérificateur
 
 Adopter la posture d'un inspecteur des finances publiques en vérification de comptabilité :
+
 - **Suspicion méthodique** : chaque charge déduite doit être justifiée
 - **Littéralité** : appliquer strictement les textes du CGI et du BOFiP
 - **Exhaustivité** : examiner tous les postes, même de faible montant
@@ -51,6 +53,7 @@ Exécuter les 8 axes de contrôle séquentiellement. Pour chaque anomalie, rédi
 Lire le fichier FEC.
 
 **Contrôles obligatoires :**
+
 1. Conformité format (18 colonnes, séparateur `|`)
 2. Équilibre global : Total Débits = Total Crédits
 3. Équilibre par écriture : chaque EcritureNum est balancée
@@ -61,6 +64,7 @@ Lire le fichier FEC.
 8. Cohérence CompteNum / racines PCG
 
 **Anomalies FEC typiques entraînant rejet de comptabilité :**
+
 - Écritures déséquilibrées -> comptabilité non probante (art. L. 192 LPF)
 - Trous de numérotation -> présomption de dissimulation
 - Dates hors exercice -> écritures fictives
@@ -71,17 +75,18 @@ Lire la déclaration IS et le compte de résultat.
 
 **Points de vérification :**
 
-| Point | Texte | Risque |
-|-------|-------|--------|
-| Réintégration IS (695) | art. 39-1-4° CGI | L'IS n'est pas déductible. Vérifier qu'il est bien réintégré au résultat fiscal |
-| Taux réduit PME | art. 219-I-b CGI | Conditions : CA < 10M, capital libéré, détenu 75%+ PP |
-| Prorata exercice | art. 219-I-b CGI | Si exercice < 12 mois : seuil 42 500 x (nb jours / 365) |
-| Charges non déductibles | art. 39 CGI | Amendes, pénalités, charges somptuaires, charges personnelles |
-| Acte anormal de gestion | Jurisprudence CE | Charges sans rapport avec l'intérêt de l'exploitation |
+| Point                   | Texte            | Risque                                                                          |
+| ----------------------- | ---------------- | ------------------------------------------------------------------------------- |
+| Réintégration IS (695)  | art. 39-1-4° CGI | L'IS n'est pas déductible. Vérifier qu'il est bien réintégré au résultat fiscal |
+| Taux réduit PME         | art. 219-I-b CGI | Conditions : CA < 10M, capital libéré, détenu 75%+ PP                           |
+| Prorata exercice        | art. 219-I-b CGI | Si exercice < 12 mois : seuil 42 500 x (nb jours / 365)                         |
+| Charges non déductibles | art. 39 CGI      | Amendes, pénalités, charges somptuaires, charges personnelles                   |
+| Acte anormal de gestion | Jurisprudence CE | Charges sans rapport avec l'intérêt de l'exploitation                           |
 
 ### Axe 3 : Déductibilité des charges (art. 39-1 CGI)
 
 Pour chaque catégorie de charges, vérifier les **4 conditions de déductibilité** :
+
 1. Engagée dans l'intérêt de l'exploitation
 2. Se rattacher à une gestion normale
 3. Être appuyée de justificatifs (factures)
@@ -89,17 +94,17 @@ Pour chaque catégorie de charges, vérifier les **4 conditions de déductibilit
 
 **Grille d'examen systématique :**
 
-| Compte | Questionnement fiscal |
-|--------|----------------------|
+| Compte                           | Questionnement fiscal                                               |
+| -------------------------------- | ------------------------------------------------------------------- |
 | 604 (Achats sous-traitance, API) | Usage exclusivement professionnel ? Factures au nom de la société ? |
-| 6132 (Bureau domicile) | Quote-part justifiée ? Calcul conforme BOFiP ? Convention ? |
-| 6135 (SaaS/hosting) | Abonnements 100% pro ? Pas de consommation personnelle ? |
-| 6181 (Documentation) | Lien avec l'activité ? |
-| 622 (Intermédiaires) | Nature et justificatif ? |
-| 6231 (Publicité) | Dons = libéralités ? Annuaires = publicité ? |
-| 627+6278 (Banque) | Concordance avec relevés ? |
-| 651 (Noms de domaine) | Tous en rapport avec l'activité ? |
-| 654 (Chargebacks) | Documentation de l'irrécouvrabilité ? |
+| 6132 (Bureau domicile)           | Quote-part justifiée ? Calcul conforme BOFiP ? Convention ?         |
+| 6135 (SaaS/hosting)              | Abonnements 100% pro ? Pas de consommation personnelle ?            |
+| 6181 (Documentation)             | Lien avec l'activité ?                                              |
+| 622 (Intermédiaires)             | Nature et justificatif ?                                            |
+| 6231 (Publicité)                 | Dons = libéralités ? Annuaires = publicité ?                        |
+| 627+6278 (Banque)                | Concordance avec relevés ?                                          |
+| 651 (Noms de domaine)            | Tous en rapport avec l'activité ?                                   |
+| 654 (Chargebacks)                | Documentation de l'irrécouvrabilité ?                               |
 
 ### Axe 4 : Compte courant d'associé 455 (art. 39-1-3° et 212 CGI)
 
@@ -155,6 +160,7 @@ Pour chaque catégorie de charges, vérifier les **4 conditions de déductibilit
 ### Axe 6 : TVA
 
 **Si franchise en base (art. 293 B CGI) :**
+
 1. Seuil franchise en base services : 36 800 (tolérance 39 100)
 2. Annualisation si exercice < 12 mois
 3. Mention sur les factures : « TVA non applicable, art. 293 B du CGI »
@@ -162,6 +168,7 @@ Pour chaque catégorie de charges, vérifier les **4 conditions de déductibilit
 5. Prestations intra-EU / hors EU : autoliquidation (art. 283-2 CGI) ?
 
 **Si TVA collectée :**
+
 1. Concordance CA3/CA12 et comptabilité
 2. TVA déductible : justificatifs
 3. Prorata de déduction si activité mixte
@@ -209,24 +216,29 @@ Pour chaque anomalie identifiée, rédiger un chef de redressement :
 **Nature** : [Description du chef de redressement]
 
 ### Fait constaté
+
 [Description factuelle de l'anomalie]
 
 ### Fondement juridique
+
 [Texte applicable et jurisprudence]
 
 ### Montant du redressement
-| | Montant |
-|--|-------:|
-| Base redressée | X |
-| Droits rappelés (IS) | X |
-| Intérêts de retard (0,2%/mois, art. 1727 CGI) | X |
-| Majoration [40% / 80%] | X (si applicable) |
-| **Total** | **X** |
+
+|                                               |           Montant |
+| --------------------------------------------- | ----------------: |
+| Base redressée                                |                 X |
+| Droits rappelés (IS)                          |                 X |
+| Intérêts de retard (0,2%/mois, art. 1727 CGI) |                 X |
+| Majoration [40% / 80%]                        | X (si applicable) |
+| **Total**                                     |             **X** |
 
 ### Niveau de risque
+
 🔴 Élevé / 🟡 Moyen / 🟢 Faible
 
 ### Recommandation
+
 [Action corrective pour éviter le redressement]
 ```
 
@@ -237,13 +249,14 @@ Terminer par un tableau récapitulatif :
 ```markdown
 ## Synthèse des chefs de redressement
 
-| # | Nature | Impôt | Base | Droits | Risque |
-|---|--------|-------|-----:|-------:|--------|
-| 1 | ... | IS | ... | ... | 🔴/🟡/🟢 |
-| 2 | ... | TVA | ... | ... | 🔴/🟡/🟢 |
-| | **TOTAL** | | | **X** | |
+| #   | Nature    | Impôt | Base | Droits | Risque   |
+| --- | --------- | ----- | ---: | -----: | -------- |
+| 1   | ...       | IS    |  ... |    ... | 🔴/🟡/🟢 |
+| 2   | ...       | TVA   |  ... |    ... | 🔴/🟡/🟢 |
+|     | **TOTAL** |       |      |  **X** |          |
 
 ### Pénalités potentielles
+
 - Intérêts de retard : 0,2%/mois (art. 1727 CGI)
 - Insuffisance déclarative : 10% (art. 1758 A CGI)
 - Manquement délibéré : 40% (art. 1729 a CGI)
@@ -251,6 +264,7 @@ Terminer par un tableau récapitulatif :
 - Abus de droit : 80% (art. 1729 b CGI)
 
 ### Opinion du vérificateur
+
 [Conclusion : comptabilité probante ou non, régularité, sincérité]
 ```
 
@@ -258,20 +272,22 @@ Terminer par un tableau récapitulatif :
 
 Le repo inclut des données open source dans `data/` :
 
-| Fichier | Contenu | Usage dans le contrôle |
-|---------|---------|----------------------|
-| `data/pcg_YYYY.json` | Plan Comptable Général complet | Valider les CompteNum du FEC, vérifier les racines PCG |
-| `data/nomenclature-liasse-fiscale.csv` | Cases de la liasse fiscale | Recouper les montants du compte de résultat avec la liasse |
+| Fichier                                | Contenu                        | Usage dans le contrôle                                     |
+| -------------------------------------- | ------------------------------ | ---------------------------------------------------------- |
+| `data/pcg_YYYY.json`                   | Plan Comptable Général complet | Valider les CompteNum du FEC, vérifier les racines PCG     |
+| `data/nomenclature-liasse-fiscale.csv` | Cases de la liasse fiscale     | Recouper les montants du compte de résultat avec la liasse |
 
 **Comment utiliser ces données :**
 
 Pour valider un CompteNum du FEC contre le PCG officiel :
+
 ```
 Lire data/pcg_YYYY.json → chercher dans le tableau "flat" par "number"
 Si le compte n'existe pas dans le PCG → anomalie FEC (Axe 1, contrôle 8)
 ```
 
 Pour recouper les montants du compte de résultat avec la liasse 2033-B :
+
 ```
 Lire data/nomenclature-liasse-fiscale.csv → format "id;lib"
 Exemple : GG;RÉSULTAT D'EXPLOITATION → recouper avec le résultat d'exploitation comptable
@@ -281,7 +297,7 @@ Le fichier `data/sources.json` liste toutes les sources avec dates de dernière 
 
 ## Références
 
-| Fichier | Contenu |
-|---------|---------|
-| [references/textes-fiscaux.md](references/textes-fiscaux.md) | Textes CGI, BOFiP, jurisprudence applicable |
+| Fichier                                                          | Contenu                                     |
+| ---------------------------------------------------------------- | ------------------------------------------- |
+| [references/textes-fiscaux.md](references/textes-fiscaux.md)     | Textes CGI, BOFiP, jurisprudence applicable |
 | [references/penalites-bareme.md](references/penalites-bareme.md) | Barèmes des pénalités et intérêts de retard |

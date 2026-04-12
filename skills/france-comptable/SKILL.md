@@ -1,5 +1,6 @@
 ---
-name: comptable
+name: france-comptable
+license: MIT
 metadata:
   last_updated: 2026-03-23
 includes:
@@ -39,6 +40,7 @@ Dernière MAJ: [date] — Vérification requise
 **Toujours vérifier en ligne avant de citer** : seuils TVA, taux IS/IR, plafonds, abattements, seuils micro, cotisations sociales, dates d'échéances.
 
 Sources de vérification :
+
 - https://www.impots.gouv.fr
 - https://www.urssaf.fr
 - https://bofip.impots.gouv.fr
@@ -102,9 +104,9 @@ Clarifier : nature de l'opération, documents disponibles, montants, dates, part
 
 ## Données
 
-| Fichier | Contenu | Source |
-|---------|---------|--------|
-| `data/pcg_YYYY.json` | Plan Comptable Général complet | [Arrhes/PCG](https://github.com/arrhes/PCG) |
+| Fichier                                | Contenu                                 | Source                                                                                        |
+| -------------------------------------- | --------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `data/pcg_YYYY.json`                   | Plan Comptable Général complet          | [Arrhes/PCG](https://github.com/arrhes/PCG)                                                   |
 | `data/nomenclature-liasse-fiscale.csv` | Cases de la liasse fiscale (2033, 2050) | [data.gouv.fr](https://www.data.gouv.fr/datasets/nomenclature-fiscale-du-compte-de-resultat/) |
 
 Pour trouver un compte PCG : lire `data/pcg_YYYY.json` → chercher dans le tableau `flat` par `number`.
@@ -117,42 +119,42 @@ Le fichier `data/sources.json` liste toutes les sources avec leurs dates. Lancer
 
 Consulter selon le besoin :
 
-| Fichier | Contenu |
-|---------|---------|
-| [references/setup.md](references/setup.md) | **Setup guidé première utilisation (5 étapes)** |
-| [references/arborescence.md](references/arborescence.md) | **Convention de nommage et rangement des fichiers** |
-| [references/integrations.md](references/integrations.md) | **Connecteurs Qonto et Stripe, rapprochement bancaire** |
-| [references/formats.md](references/formats.md) | **Formats de sortie (écritures, journal JSON, risques)** |
-| [references/pcg.md](references/pcg.md) | Plan Comptable Général : structure des classes |
-| [references/tva.md](references/tva.md) | TVA : régimes, taux, déclarations, intra-UE |
-| [references/taxes.md](references/taxes.md) | IS, IR, CFE, CVAE, autres impôts |
-| [references/legal-forms.md](references/legal-forms.md) | Spécificités par forme juridique |
-| [references/calendar.md](references/calendar.md) | Échéances fiscales et sociales |
-| [references/closing.md](references/closing.md) | Clôture : amortissements, provisions, cut-offs |
-| [references/cloture-workflow.md](references/cloture-workflow.md) | **Workflow complet de clôture annuelle (12 étapes)** |
-| [references/regional.md](references/regional.md) | DOM-TOM, Alsace-Moselle, Corse |
+| Fichier                                                          | Contenu                                                  |
+| ---------------------------------------------------------------- | -------------------------------------------------------- |
+| [references/setup.md](references/setup.md)                       | **Setup guidé première utilisation (5 étapes)**          |
+| [references/arborescence.md](references/arborescence.md)         | **Convention de nommage et rangement des fichiers**      |
+| [references/integrations.md](references/integrations.md)         | **Connecteurs Qonto et Stripe, rapprochement bancaire**  |
+| [references/formats.md](references/formats.md)                   | **Formats de sortie (écritures, journal JSON, risques)** |
+| [references/pcg.md](references/pcg.md)                           | Plan Comptable Général : structure des classes           |
+| [references/tva.md](references/tva.md)                           | TVA : régimes, taux, déclarations, intra-UE              |
+| [references/taxes.md](references/taxes.md)                       | IS, IR, CFE, CVAE, autres impôts                         |
+| [references/legal-forms.md](references/legal-forms.md)           | Spécificités par forme juridique                         |
+| [references/calendar.md](references/calendar.md)                 | Échéances fiscales et sociales                           |
+| [references/closing.md](references/closing.md)                   | Clôture : amortissements, provisions, cut-offs           |
+| [references/cloture-workflow.md](references/cloture-workflow.md) | **Workflow complet de clôture annuelle (12 étapes)**     |
+| [references/regional.md](references/regional.md)                 | DOM-TOM, Alsace-Moselle, Corse                           |
 
 > Pour le détail des 800+ comptes PCG, utiliser `data/pcg_YYYY.json` plutôt que `references/pcg.md`.
 
 ## Scripts
 
-| Script | Usage |
-|--------|-------|
-| `scripts/fetch_company.py <SIREN>` | Recherche info entreprise via API |
-| `scripts/update_data.py` | Vérifier fraîcheur des données et télécharger MAJ |
-| `scripts/generate-statements.js` | Générer Bilan, Compte de résultat, Balance |
-| `scripts/generate-fec.js` | Générer le FEC |
-| `scripts/generate-pdfs.js` | Convertir les états financiers en PDFs |
+| Script                             | Usage                                             |
+| ---------------------------------- | ------------------------------------------------- |
+| `scripts/fetch_company.py <SIREN>` | Recherche info entreprise via API                 |
+| `scripts/update_data.py`           | Vérifier fraîcheur des données et télécharger MAJ |
+| `scripts/generate-statements.js`   | Générer Bilan, Compte de résultat, Balance        |
+| `scripts/generate-fec.js`          | Générer le FEC                                    |
+| `scripts/generate-pdfs.js`         | Convertir les états financiers en PDFs            |
 
 ## Templates
 
-| Template | Usage |
-|----------|-------|
+| Template                                     | Usage                                                   |
+| -------------------------------------------- | ------------------------------------------------------- |
 | `templates/declaration-confidentialite.html` | Déclaration de confidentialité (art. L. 232-25 C. com.) |
-| `templates/approbation-comptes.md` | Décision d'approbation des comptes |
-| `templates/depot-greffe-checklist.md` | Checklist de dépôt au greffe |
-| `templates/liasse-fiscale-2033.md` | Brouillon liasse fiscale 2033 |
-| `templates/2065-sd.html` | Formulaire 2065-SD pré-rempli |
+| `templates/approbation-comptes.md`           | Décision d'approbation des comptes                      |
+| `templates/depot-greffe-checklist.md`        | Checklist de dépôt au greffe                            |
+| `templates/liasse-fiscale-2033.md`           | Brouillon liasse fiscale 2033                           |
+| `templates/2065-sd.html`                     | Formulaire 2065-SD pré-rempli                           |
 
 Les templates HTML utilisent des placeholders `{{company.name}}`, `{{company.siren}}`, etc. remplis depuis `company.json`.
 

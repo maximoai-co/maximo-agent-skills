@@ -1,5 +1,6 @@
 ---
-name: commissaire-aux-comptes
+name: france-commissaire-aux-comptes
+license: MIT
 metadata:
   last_updated: 2026-03-23
 includes:
